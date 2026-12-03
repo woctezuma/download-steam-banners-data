@@ -1,5 +1,26 @@
 # Steam Banners: Data
 
+## Quick start
+
+Clone the repository to get the 460x215 store banners in [`data/`](data/):
+
+```bash
+git clone https://github.com/woctezuma/download-steam-banners-data.git
+```
+
+Load the images with Python:
+
+```python
+from pathlib import Path
+from PIL import Image
+
+data_dir = Path("download-steam-banners-data/data")
+images = [Image.open(p) for p in sorted(data_dir.glob("*.jpg"))]
+print(f"Loaded {len(images)} banners")
+```
+
+Larger banner collections (616x353, 300x450, logos) are hosted on Google Drive; see the sections below for download links.
+
 ## Store banners
 
 This folder contains Steam store **banners** downloaded with the tool provided in my [`download-steam-banners`](https://github.com/woctezuma/download-steam-banners) repository (also available as [a Google Colab notebook][download_steam_banners]).
