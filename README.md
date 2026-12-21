@@ -8,16 +8,21 @@ Clone the repository to get the 460x215 store banners in [`data/`](data/):
 git clone https://github.com/woctezuma/download-steam-banners-data.git
 ```
 
-Load the images with Python:
+Load the images with Python (after `pip install pillow`):
 
 ```python
 from pathlib import Path
 from PIL import Image
 
 data_dir = Path("download-steam-banners-data/data")
-images = [Image.open(p) for p in sorted(data_dir.glob("*.jpg"))]
-print(f"Loaded {len(images)} banners")
+banners = sorted(data_dir.glob("*.jpg"))
+print(f"Found {len(banners)} banners")
+
+with Image.open(banners[0]) as image:
+    print(f"{banners[0].name}: size={image.size}, mode={image.mode}")
 ```
+
+To process the whole collection, iterate over `banners` with the same `with Image.open(...)` pattern, one image at a time. Opening all 31k images simultaneously would exceed the usual limit on open file handles.
 
 Larger banner collections (616x353, 300x450, logos) are hosted on Google Drive; see the sections below for download links.
 
